@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swym ChurnIntel | Merchant Risk Dashboard</title>
+  <meta name="description" content="Identify merchants at risk of churning, analyze telemetry alerts, and run simulation remediation playbooks.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+
+  <!-- Main Header -->
+  <header>
+    <div class="brand">
+      <div class="brand-logo">S</div>
+      <h1>Swym ChurnIntel</h1>
+    </div>
+    
+    <div class="controls-header">
+      <!-- Dark/Light Theme Toggle -->
+      <div class="theme-switch" id="theme-toggle" title="Toggle Light/Dark Mode">
+        <span class="sun-icon">🌙</span>
+        <span class="moon-icon">☀️</span>
+        <div class="theme-switch-slider"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main>
+    
+    <!-- Executive Summary Section (KPI Cards) -->
+    <section class="kpi-grid" aria-label="Executive Metrics Summary">
+      <!-- Total Merchants Card -->
+      <div class="kpi-card glass">
+        <div class="kpi-label">Total Merchants</div>
+        <div class="kpi-value-container">
+          <div class="kpi-value" id="kpi-total-merchants">0</div>
+        </div>
+        <div class="kpi-subtext">Active Swym integrations</div>
+      </div>
+
+      <!-- At Risk Count Card -->
+      <div class="kpi-card glass kpi-danger">
+        <div class="kpi-label">Merchants At Risk</div>
+        <div class="kpi-value-container">
+          <div class="kpi-value" id="kpi-at-risk-count">0</div>
+        </div>
+        <div class="kpi-subtext" id="kpi-risk-breakdown">0 High · 0 Medium</div>
+      </div>
+
+      <!-- MRR At Risk Card -->
+      <div class="kpi-card glass kpi-warning">
+        <div class="kpi-label">MRR At Risk</div>
+        <div class="kpi-value-container">
+          <div class="kpi-value" id="kpi-mrr-risk">$0</div>
+        </div>
+        <div class="kpi-subtext">Sum of MRR for accounts at risk</div>
+      </div>
+
+      <!-- Avg Churn Score Card -->
+      <div class="kpi-card glass">
+        <div class="kpi-label">Avg Churn Score</div>
+        <div class="kpi-value-container">
+          <div class="kpi-value" id="kpi-avg-score">0/100</div>
+        </div>
+        <div class="kpi-subtext">Weighted directory average</div>
+      </div>
+    </section>
+
+    <!-- Split Screen Dashboard Content -->
+    <div class="dashboard-content">
+      
+      <!-- Left Column: Merchant Table Directory -->
+      <section class="table-panel glass" aria-label="Merchant Directory">
+        
+        <!-- Filter Controls Bar -->
+        <div class="filter-bar">
+          <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-bar" class="search-input" placeholder="Search by merchant name or domain...">
+          </div>
+          
+          <div class="filters-group">
+            <!-- Filter by Risk Level -->
+            <select id="filter-risk" class="select-input" aria-label="Filter by Risk Level">
+              <option value="ALL">All Risk Levels</option>
+              <option value="HIGH">High Risk</option>
+              <option value="MEDIUM">Medium Risk</option>
+              <option value="LOW">Low Risk</option>
+            </select>
+            
+            <!-- Filter by Platform -->
+            <select id="filter-platform" class="select-input" aria-label="Filter by E-commerce Platform">
+              <option value="ALL">All Platforms</option>
+              <option value="SHOPIFY">Shopify</option>
+              <option value="BIGCOMMERCE">BigCommerce</option>
+              <option value="MAGENTO">Magento</option>
+              <option value="CUSTOM">Custom</option>
+            </select>
+
+            <!-- Filter by Subscription Plan -->
+            <select id="filter-plan" class="select-input" aria-label="Filter by Subscription Plan">
+              <option value="ALL">All Plans</option>
+              <option value="BASIC">Basic</option>
+              <option value="PROFESSIONAL">Professional</option>
+              <option value="PREMIUM">Premium</option>
+              <option value="ENTERPRISE">Enterprise</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Table View -->
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Merchant Details</th>
+                <th>Store Setup</th>
+                <th>Churn Score</th>
+                <th>Risk Status</th>
+                <th>MRR</th>
+                <th>Next Action Playbook</th>
+              </tr>
+            </thead>
+            <tbody id="merchant-table-body">
+              <!-- Rendered Dynamically in app.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Right Column: Detail Panel Drawer & Simulator -->
+      <section class="detail-panel" id="detail-panel-container" aria-label="Merchant Action Hub">
+        <!-- Rendered Dynamically in app.js -->
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>Swym ChurnIntel Risk Engine v1.0.0 · Developed for Swym AI-Proficiency Build</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
